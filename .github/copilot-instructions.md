@@ -15,7 +15,7 @@ srt/
 │   ├── skills/
 │   │   └── code-review/SKILL.md  # Tailored GitHub Copilot code-review skill
 │   └── workflows/                # Reusable-workflow callers: checks (PR gate), claude-review, claude-mention
-├── .gitignore                    # VCS ignore rules (Java/IDE templates, not Delphi-specific)
+├── .gitignore                    # Generated rios0rios0/pipelines block, then Java/IDE templates (not Delphi-specific)
 ├── SRT.dpr                       # Delphi project file – application entry point, creates TFrmPrincipal
 ├── SRT.res                       # Compiled application resource file (icons)
 ├── USRT.pas                      # Main unit – ARP-based router discovery, UPnP port mapping, hidden subprocess execution
@@ -88,7 +88,7 @@ There is no automated build system. Compilation requires a Windows machine with 
 2. Compile: **Ctrl+F9** (compile only) or **F9** (build and run)
 3. Run the generated `SRT.exe` on a Windows machine connected to the target network
 
-> **Note:** The application contains a hardcoded MAC address (`88-f7-c7-6e-bc-94`) for router discovery. To use with a different router, update this string in `USRT.pas`.
+> **Note:** The application contains a hardcoded MAC address (`88-f7-c7-6e-bc-94`) for router discovery. To use with a different router, update both occurrences in `BtnProcurarClick` (`USRT.pas`): one finds the ARP line, the other cuts the IP out of it.
 
 ## Tests and Linting
 
@@ -120,7 +120,7 @@ Because this project is archived and no longer maintained, there is no active de
 | Run the application        | Press **F9** in Delphi 7, or run the compiled `SRT.exe` directly on Windows          |
 | Search for router          | Click **Procurar** in the running application                                         |
 | Activate port forwarding   | After finding the router, click **Ativar** (port is configured via the spin control)  |
-| Change the target router   | Update the hardcoded MAC address string in `USRT.pas`                                 |
+| Change the target router   | Update both occurrences of the MAC address string in `BtnProcurarClick` (`USRT.pas`)  |
 | Change the internal port   | Update the hardcoded `8080` value in `BtnAtivarClick` in `USRT.pas`                  |
 
 ## Notes for AI Assistants
@@ -128,6 +128,7 @@ Because this project is archived and no longer maintained, there is no active de
 - This is a **Windows-only Win32 application**; all file paths, Windows API calls, COM objects, and UI controls are Windows-specific
 - The project is **discontinued** – avoid suggesting feature additions or library upgrades
 - The source code contains **Brazilian Portuguese** UI strings (e.g., `'Listando....'`, `'ERRO! Roteador não encontrado'`); do not translate them
+- `USRT.pas` is ANSI (Windows-1252) encoded, not UTF-8; edit it with a tool that preserves that encoding, or its accented UI strings are garbled
 - The `SRT.res` file is a binary compiled resource – it cannot be edited as plain text
 - The MAC address `88-f7-c7-6e-bc-94` is hardcoded and specific to the original author's hardware; it is intentional, not a bug
 

@@ -1,0 +1,3 @@
+kind: 'Changed'
+body: 'refreshed `.github/skills/code-review/SKILL.md` to drop references to the absent `CLAUDE.md`, name the Claude workflows alongside the `checks.yaml` gate, scope the whole-file reading step to `USRT.pas` and `USRT.dfm`, and remove severity criteria about tests and layering this repository does not have'
+time: '2026-12-07T09:34:04.411377542Z'
