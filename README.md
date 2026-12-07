@@ -57,7 +57,7 @@ SRT.res          # Compiled resource file (icons)
 2. Compile the project (Ctrl+F9)
 3. Run the generated `SRT.exe` on a Windows machine connected to the target network
 
-**Note:** The application has a hardcoded MAC address for router discovery. To use it with a different router, update the MAC address string in `USRT.pas`.
+**Note:** The application has a hardcoded MAC address for router discovery. To use it with a different router, update both occurrences of the MAC address string in `BtnProcurarClick` (`USRT.pas`).
 
 ## Contributing
 

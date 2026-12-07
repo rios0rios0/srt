@@ -20,7 +20,7 @@ The canonical engineering standards live in the
 repo-tailored index into that guide plus the rules that only apply here. Precedence, highest
 first:
 
-1. This repository's `.github/copilot-instructions.md`, `CLAUDE.md`, and `CONTRIBUTING.md` —
+1. This repository's `.github/copilot-instructions.md` and `CONTRIBUTING.md` —
    they describe *this* codebase and its load-bearing invariants.
 2. The **rios0rios0/guide** wiki — the shared standard.
 3. General language idiom.
@@ -46,9 +46,9 @@ guide disagree, the guide wins and this file should be corrected in the same pul
    `git symbolic-ref refs/remotes/origin/HEAD` (strip `refs/remotes/origin/`; fall back to `main`),
    then read the diff with `git diff <default>...HEAD` and the file list with
    `git diff <default>...HEAD --name-only`.
-2. **Read whole files, not just hunks.** A hunk cannot show a layering violation, a missing
-   test, or a duplicated helper. Open every changed file in full, plus the files it imports
-   from the layer below.
+2. **Read whole files, not just hunks.** All logic is in `USRT.pas` and the form in
+   `USRT.dfm`; open both in full when either changes, since component names, `OnClick`
+   bindings, and the `SePorta` limits must agree across them.
 3. **Check the change set as a unit** — not only the code. A change that alters behaviour,
    configuration, or architecture is incomplete without its changelog entry and its
    documentation update, and that omission is a finding in its own right.
@@ -68,8 +68,8 @@ them before the generic ones.
 - **`RunDosInMemo` builds a command line and pipes its output.** Any value that reaches the command string must be validated — a shell metacharacter from a form field is command injection. The pipe handles and the `TSecurityAttributes` with `bInheritHandle = True` must be closed on every path, including the error paths, or the child process hangs forever.
 - **ARP output parsing is locale- and version-dependent.** A parser change must handle the empty and unexpected-format cases rather than indexing blindly into the memo text.
 - **The form conventions are the standard here**: `T`-prefixed types, component prefixes (`Btn`, `Mmo`, `Se`), auto-generated `<Component><Event>` handler names, `try/except` with `ShowMessage` for user-facing errors, Brazilian Portuguese UI strings.
-- **Treat this as an archive.** No modernisation, no reformatting, no new dependencies. There is no build system for the Delphi source and no linter; the only CI is the shared `checks.yaml` PR gate, which checks rebase status and the changelog rule but does not compile or test the code. Unusually for this account there is no `CLAUDE.md`; do not report the absence of a linter, a build, or `CLAUDE.md` as a defect.
-- **`.gitignore` here is a Java/IDE template, not Delphi-specific.** Delphi build output (`.dcu`, `.exe`, `.dsk`, `.cfg`) must still not be committed.
+- **Treat this as an archive.** No modernisation, no reformatting, no new dependencies. There is no build system for the Delphi source and no linter; the only CI gate is the shared `checks.yaml` workflow, which checks rebase status and the changelog rule, and `claude-review.yaml` / `claude-mention.yaml` run the Claude review and the `@claude` responder. None of them compiles or tests the code. Unusually for this account there is no `CLAUDE.md`; do not report the absence of a linter, a build, or `CLAUDE.md` as a defect.
+- **`.gitignore` here is a Java/IDE template, not Delphi-specific,** below the block between `# >>> pipelines:begin` and `# <<< pipelines:end` that `make gitignore` generates from `rios0rios0/pipelines` — that block is never hand-edited. Delphi build output (`.dcu`, `.exe`, `.dsk`, `.cfg`) must still not be committed.
 
 ### Commands a reviewer should be able to quote
 
@@ -87,7 +87,7 @@ and YAML blocks inside Markdown.
 
 ## Tests
 
-There is no test suite, no linter, and no build of the Delphi source. The one CI job is the shared `checks.yaml` gate on pull requests (rebase status and the changelog rule); it does not compile or test the application. Verification is compiling in Delphi 7 and exercising discovery and mapping against a lab router you own — then removing the mapping afterwards.
+There is no test suite, no linter, and no build of the Delphi source. The only CI gate is the shared `checks.yaml` workflow on pull requests (rebase status and the changelog rule); neither it nor the two Claude workflows compiles or tests the application. Verification is compiling in Delphi 7 and exercising discovery and mapping against a lab router you own — then removing the mapping afterwards.
 
 ## Documentation and change control
 
@@ -108,8 +108,8 @@ hand.
 - Fragment bodies start with a lowercase verb in simple past tense, capitalise proper nouns
   (GitHub, Go, Docker), and wrap code identifiers and versions in backticks.
 - `README.md` is updated whenever usage, setup, configuration, or architecture changes;
-  `.github/copilot-instructions.md` and `CLAUDE.md` whenever the workflow, commands, or
-  structure changes. Documentation and code ship in one commit.
+  `.github/copilot-instructions.md` whenever the workflow, commands, or structure changes.
+  Documentation and code ship in one commit.
 
 ## Git Flow and pull-request hygiene
 
@@ -174,7 +174,7 @@ A review that raises noise gets ignored. Do not report these:
 ### Change-control checklist
 - [ ] Changelog entry present for every behavioural change
 - [ ] `README.md` updated if usage, setup, or architecture changed
-- [ ] `.github/copilot-instructions.md` and `CLAUDE.md` updated if the workflow, commands, or structure changed
+- [ ] `.github/copilot-instructions.md` updated if the workflow, commands, or structure changed
 - [ ] Commit messages follow `type(SCOPE): message` in simple past tense
 - [ ] Breaking changes flagged in the commit footer, the changelog, and the PR description
 
@@ -186,8 +186,8 @@ A review that raises noise gets ignored. Do not report these:
 
 | Severity       | Use for                                                                                                                            |
 |----------------|------------------------------------------------------------------------------------------------------------------------------------|
-| **Critical**   | Broken dependency direction, a leaked secret, an injection or authentication flaw, a missing changelog entry, a banned mock library, a load-bearing invariant broken, a test deleted rather than fixed. |
-| **Warning**    | Naming that departs from the guide, a missing test for a new branch of logic, an unexplained magic value, a stale README or instructions file, a `switch` that should be a map. |
+| **Critical**   | A leaked secret, an injection or authentication flaw, a missing changelog entry, a load-bearing invariant broken (silent port exposure, a real MAC committed, a pipe handle left open). |
+| **Warning**    | Naming that departs from the form conventions or the guide, an unexplained magic value, a stale README or instructions file. |
 | **Suggestion** | Readability, consistency with neighbouring modules, and performance ideas that no rule mandates.                                     |
 
 Rank findings most severe first, and state plainly when nothing blocks the merge — an empty
