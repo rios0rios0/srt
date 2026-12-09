@@ -22,6 +22,14 @@ Exceptions are acceptable depending on the circumstances (critical bug fixes tha
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-09
+
+### Changed
+
+- clarified in `.github/copilot-instructions.md` and `README.md` that the router MAC address appears twice in `BtnProcurarClick`, and documented in `.github/copilot-instructions.md` that `USRT.pas` is Windows-1252 encoded
+- refreshed `.github/skills/code-review/SKILL.md` to drop references to the absent `CLAUDE.md`, name the Claude workflows alongside the `checks.yaml` gate, scope the whole-file reading step to `USRT.pas` and `USRT.dfm`, and remove severity criteria about tests and layering this repository does not have
+- updated the shared ignore rules of `rios0rios0/pipelines` in `.gitignore`
+
 ## [1.3.1] - 2026-09-08
 
 ### Changed
