@@ -11,6 +11,7 @@ srt/
 ├── .changes/
 │   └── unreleased/               # Pending chlog fragments; CHANGELOG.md is generated from them
 ├── .github/
+│   ├── CODEOWNERS                # Makes @rios0rios0 the code owner of every path (the default branch requires a code-owner review)
 │   ├── copilot-instructions.md   # This file
 │   ├── skills/
 │   │   └── code-review/SKILL.md  # Tailored GitHub Copilot code-review skill
